@@ -1,1 +1,26 @@
-Welcome to the oos wiki!
+# OOS wiki
+
+OOS is an open operating system for the Rigol DHO800/DHO900: its own Linux kernel and a scope application in Rust, on the scope's SD card, next to the stock system.
+
+![OOS on a DHO924S](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/pane-spectrum.png)
+
+> **Experimental.** OOS has only run on one DHO924S. Read the [disclaimer](https://github.com/deckerjulian/oos#disclaimer) before you install it. Measurements are not calibrated to any standard.
+
+## Guides
+
+- [[Installation]]: put OOS on a second SD card
+- [[First Steps]]: first start, the screen, Auto
+- [[Measurements and Analysers]]: measurements, panes, spectrum, eye
+- [[Generator]]: the built-in generator of S models
+- [[Logic Analyser]]: the PLA2216 probe
+- [[Remote Control]]: web remote, SCPI, WLAN
+- [[Updates and Going Back]]: new versions, returning to stock
+- [[Troubleshooting]]: what to do when something goes wrong
+- [[Contributing]]: test reports, bugs, code
+
+## Reference
+
+- [README](https://github.com/deckerjulian/oos#readme): features, status, known limits
+- [Technical documentation](https://github.com/deckerjulian/oos/blob/main/docs/README.md)
+- [Hardware overview](https://deckerjulian.github.io/oos/hardware/overview.html)
+- [Releases](https://github.com/deckerjulian/oos/releases)
