@@ -37,4 +37,15 @@ The stock software has to stay on the card: OOS reads the scope's identity with 
 
 ## Without opening the scope
 
-The README describes an install over ADB, which needs a modified stock system, and one from a USB stick, which has never run on a scope. Neither is part of the first release.
+From a USB stick, through the stock system's **Storage > Upgrade**:
+
+1. Download `DHO800_DHO900_OOS_Install.GEL` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`.
+2. Copy it to the top folder of a FAT32 stick, keep its name. Next to it, an empty file `oos-dry-run.txt` for a first run that only checks.
+3. Start the stock system, put the stick into the front port. If **Storage** does not show the stick, switch off and on and look again.
+4. **Storage > Upgrade**, choose the file, start. Read `oos-install.log` on the stick: it ends with `exit code 0`.
+5. Delete `oos-dry-run.txt`, run the update again, then switch off at the mains, wait 30 seconds and switch on. OOS starts.
+6. Keep the folder `OOS-rescue` from the stick: it holds your calibration and the stock `recovery`.
+
+This ran on a DHO924S whose stock system is a modified one; an unmodified stock system has not run it yet. A kernel that hangs before the first script would need the card taken out: read [docs/install-usb.md](https://github.com/deckerjulian/oos/blob/main/docs/install-usb.md) first.
+
+The README also describes an install over ADB, which needs a modified stock system.
