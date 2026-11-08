@@ -8,5 +8,6 @@ Limits: sine up to 60 MHz, square up to 15 MHz, ramp and pulse up to 5 MHz.
 
 ## Known limits
 
-- Above 2 Vpp the output sometimes sits about 0.1 V low. The cause is not known yet.
-- Modulation depth and deviation are not accurate yet.
+- The middle of the output jumps by about 85 mV where the generator switches its range at 2 Vpp.
+
+AM, FM and PM are accurate within 3 %.

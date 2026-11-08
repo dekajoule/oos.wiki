@@ -30,7 +30,7 @@ A default set-up shows six measurements in the strip. The **Measure** menu adds 
 
 **Menu > Analysers** holds Spectrum, Eye / jitter, Power analysis, Bode and the bandwidth test. They replace the waveform. The three dots at the top right lead to **Exit**, **Settings** and what fits the view, for example **Clear eye**.
 
-If the source of an analyser is switched off, choose another one in its Settings. Builds after 0.1.0 take the first channel that is on by themselves.
+If the source of an analyser is switched off, choose another one in its Settings. From 0.1.1 on it takes the first channel that is on by itself.
 
 ### Spectrum
 

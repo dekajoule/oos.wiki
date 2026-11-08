@@ -15,12 +15,12 @@ This guide is the short way through. The exact commands and every option are in 
 
 1. **Back up the original card.** Take it out and make an image with `tools/sdcard-clone.sh`. Keep the image in two places, then put the card away.
 2. **Write the clone to the second card.** From here on you only use this card.
-3. **Get the image.** Either download `oos-0.1.0.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself (README steps 3 to 5).
+3. **Get the image.** Either download `oos-0.1.1.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself (README steps 3 to 5).
 4. **Install OOS on the second card.** Do the dry run first, it only prints the plan:
 
    ```sh
    diskutil unmountDisk /dev/diskM
-   sudo python3 boot/card-install.py install /dev/rdiskM --image oos-0.1.0.img --fallback-stock
+   sudo python3 boot/card-install.py install /dev/rdiskM --image oos-0.1.1.img --fallback-stock
    ```
 
    If the plan looks right, add `--execute`. The tool refuses cards without the stock layout.
