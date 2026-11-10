@@ -33,15 +33,22 @@ This ran on a DHO924S whose stock system is a modified one; an unmodified stock 
 ### What you need
 
 - A DHO800/DHO900. Only the DHO924S has been tested.
-- A second SD card of the same size or larger, and a card reader
+- A second SD card, best of the same size or larger, and a card reader. A smaller card works too, see step 2.
 - A computer with macOS. Linux works with `dd` but is untested.
 - This repository: `git clone https://github.com/deckerjulian/oos.git`
 
 ### Steps
 
 1. **Back up the original card.** Take it out and make an image with `tools/sdcard-clone.sh`. Keep the image in two places, then put the card away.
-2. **Write the clone to the second card.** From here on you only use this card.
-3. **Get the image.** Either download `oos-0.1.3.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself (README steps 3 to 5).
+2. **Write the clone to the second card.** From here on you only use this card. Cards of the same nominal size differ by a few MB; if `write` says the image is larger than the card, make a copy that fits and write that one. Only the stock `/data` partition at the end gets smaller, the original image is only read:
+
+   ```sh
+   tools/sdcard-clone.sh fit ~/oos-backup/sd-original.img diskM ~/oos-backup/sd-fit.img
+   tools/sdcard-clone.sh write ~/oos-backup/sd-fit.img diskM
+   ```
+
+   On Linux, give the card's size in bytes instead of `diskM` (`lsblk -bdno SIZE /dev/sdX`) and write with `dd`.
+3. **Get the image.** Either download `oos-0.1.3.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself: [[Building]], on macOS or Linux, also on an x86-64 PC.
 4. **Install OOS on the second card.** Do the dry run first, it only prints the plan:
 
    ```sh

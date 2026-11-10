@@ -9,4 +9,5 @@
 - [[Remote Control]]
 - [[Updates and Going Back]]
 - [[Troubleshooting]]
+- [[Building]]
 - [[Contributing]]
