@@ -2,7 +2,7 @@
 
 ## The first start
 
-You see the Rigol logo from the stock loader, then the OOS start-up screen with a checklist, then the scope. Each failed step is named on the screen. A start takes about 8 seconds.
+You see the Rigol logo from the stock loader, then the OOS start-up screen with a checklist, then the scope. Each failed step is named on the screen. The version and the build stand at the bottom of the start-up screen. A start takes about 8 seconds.
 
 The IP address comes from DHCP and is shown at the top right. Without DHCP the scope uses `192.168.177.64/24`.
 
@@ -13,7 +13,7 @@ The IP address comes from DHCP and is shown at the top right. Without DHCP the s
 ![Main screen](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/channels.png)
 
 - **Top bar:** run state, sample rate and memory depth, the menus, network and USB.
-- **Plot:** the waveforms. Drag offset, delay and trigger level, pinch to zoom.
+- **Plot:** the waveforms. Drag offset, delay and trigger level, pinch to zoom. The button with four corners at its top right gives the plot the whole screen (below).
 - **Strip:** the measurements.
 - **Cards:** Menu, channels, logic analyser, generator, time base and trigger. Tap a card for its settings.
 
@@ -25,7 +25,45 @@ Tap the sample rate at the top for **Acquire**. The rate itself follows the time
 
 ## Auto
 
-The Auto key sets up the channels that are on: full bandwidth, levels, time base and trigger, and it sets the memory depth back to Auto. With no signal it restores your set-up.
+The Auto key sets up the channels that are on: levels, time base and trigger, and it sets the memory depth back to Auto. It searches at full bandwidth and then gives each channel its own bandwidth back. With no signal it restores your set-up.
+
+![After Auto](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/auto-bar.png)
+
+After Auto a bar at the top of the plot offers four views of the trigger channel:
+
+| Button | View |
+|---|---|
+| a few pulses | about three periods |
+| many pulses | about ten periods |
+| rising ramp | the rising edge across about two divisions, trigger on the rising edge |
+| falling ramp | the falling edge, trigger on the falling edge |
+
+The x or a tap anywhere else closes the bar; otherwise it goes after 30 seconds.
+
+## Windows and full screen
+
+**Display > Windows** splits the plot:
+
+| Layout | Windows |
+|---|---|
+| One | the whole plot |
+| Side by side | two, left and right |
+| Stacked | two, one above the other |
+| Four | two by two |
+
+On the same page each channel, each math channel that is on and the logic analyser get a window. A new layout spreads the channels that are on, one per window, and you can move them afterwards. All windows share the time base. Each window has its own channel markers, volt labels and time axis. A drag in a window moves a channel of that window. The logic analyser lanes stand at the bottom of their window; with no channel in that window they fill it. Zoom, XY and the analysers use one window. The layout is saved with the setup.
+
+![Full screen](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/full-screen.png)
+
+**Full screen:** the button with four corners at the top right of the plot hides the top bar and the cards. The same button, now with the corners pointing inwards, brings them back. Also on Display > Windows > Full screen. While the touch lock is on there is no full screen, because the Menu button is the way out of the lock.
+
+## Bandwidth and noisy signals
+
+A channel's bandwidth is **Auto** unless you choose another: the limit follows the sample rate, as on the stock system, so a slow time base shows less noise. With **Full**, a signal well above that limit keeps its size, but the noise of a slow signal can be larger than the trigger's hysteresis, and the hardware then triggers on the other edge too. The screen still shows the edge you set. **Trigger > Noise reject** widens the hysteresis from 0.3 to 0.7 divisions.
+
+## The keyboard
+
+Names of channels and references, math formulas and WLAN passwords are typed on the on-screen keyboard. The arrows either side of Space move the insertion point one character, and a tap into the entry puts it where you tap. Typing and Delete work at the insertion point, so a wrong character in a long password is fixed without typing the rest again. Show / Hide shows the password.
 
 ## Saving
 

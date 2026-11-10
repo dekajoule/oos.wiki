@@ -17,7 +17,7 @@ Open `http://<scope>:8080/`. Click on the picture to touch the screen, drag to s
 
 ## WLAN
 
-Put an RTL8188EU stick into the front USB port, then **System > Network > Find WLAN networks**, tap a network and enter the password. Everything open on Ethernet is then open on that network too. Finding networks works on the unit; joining one has not been tried there yet.
+Put an RTL8188EU stick into the front USB port, then **System > Network > Find WLAN networks**, tap a network and enter the password on the on-screen keyboard ([[First Steps]] has how to correct inside it). Everything open on Ethernet is then open on that network too. On the DHO924S of the author the scope has joined a home network with a password and worked over it for days.
 
 ## SCPI
 

@@ -9,7 +9,7 @@ OOS is an open operating system for the Rigol DHO800/DHO900: its own Linux kerne
 ## Guides
 
 - [[Installation]]: put OOS on a second SD card
-- [[First Steps]]: first start, the screen, Auto
+- [[First Steps]]: first start, the screen, Auto, windows and full screen, the keyboard
 - [[Measurements and Analysers]]: measurements, panes, spectrum, eye
 - [[Generator]]: the built-in generator of S models
 - [[Logic Analyser]]: the PLA2216 probe
