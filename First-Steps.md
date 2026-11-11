@@ -61,6 +61,10 @@ On the same page each channel, each math channel that is on and the logic analys
 
 A channel's bandwidth is **Auto** unless you choose another: the limit follows the sample rate, as on the stock system, so a slow time base shows less noise. With **Full**, a signal well above that limit keeps its size, but the noise of a slow signal can be larger than the trigger's hysteresis, and the hardware then triggers on the other edge too. The screen still shows the edge you set. **Trigger > Noise reject** widens the hysteresis from 0.3 to 0.7 divisions.
 
+## Text size
+
+**From 0.1.6.** **Display > Text size**: Normal, Large or Larger. Large and Larger make the text of the bars, cards, measurement rows, menus and dialogs 2 or 4 pixels bigger; the plot gets a little shorter. Kept across restarts.
+
 ## The keyboard
 
 Names of channels and references, math formulas and WLAN passwords are typed on the on-screen keyboard. The arrows either side of Space move the insertion point one character, and a tap into the entry puts it where you tap. Typing and Delete work at the insertion point, so a wrong character in a long password is fixed without typing the rest again. Show / Hide shows the password.
@@ -68,6 +72,16 @@ Names of channels and references, math formulas and WLAN passwords are typed on 
 ## Saving
 
 Setups stay on the scope. Screenshots and CSV files go to a USB stick in the front port, into the folder `OOS`.
+
+## Date and time
+
+**From 0.1.6.** The scope has no clock battery and starts in 2013. **System > Date and time**:
+
+- **Time from NTP** (off by default; then OOS sends nothing to the outside): the clock from `pool.ntp.org` or another server, a few seconds after a network link comes up and then every hour.
+- **Time zone**: common zones with their daylight saving time, or any POSIX `TZ` string.
+- **Set the clock**: date and time by hand, for a scope without a network.
+
+Once the clock is set, new files are named by date and time (`shot-20261111-143005.png`) instead of a number.
 
 ## Self-calibration
 

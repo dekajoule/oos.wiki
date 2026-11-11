@@ -15,6 +15,12 @@
 
 Open `http://<scope>:8080/`. Click on the picture to touch the screen, drag to swipe. It works on a phone too.
 
+**From 0.1.6** the web remote, SCPI and VXI-11 no longer slow the scope down: on a DHO924S its screen stays at 30 frames a second with two browsers open (0.1.5: 16 with one), and the browser gets about 13 new pictures a second over Ethernet instead of 4 to 5. A script that keeps an SCPI connection open costs no frames either.
+
+## Ethernet
+
+The scope takes an address by DHCP, else 192.168.177.64. **System > Network** shows the speed of the link. From 0.1.6, a link that comes up at 10 Mbit/s gets one more negotiation by itself (**10 Mbit retry**, on by default). If your scope still ends at 10 Mbit/s after a cold start, please report it with `/tmp/oos-ui.log`.
+
 ## WLAN
 
 Put an RTL8188EU stick into the front USB port, then **System > Network > Find WLAN networks**, tap a network and enter the password on the on-screen keyboard ([[First Steps]] has how to correct inside it). Everything open on Ethernet is then open on that network too. On the DHO924S of the author the scope has joined a home network with a password and worked over it for days.

@@ -4,12 +4,12 @@ OOS is an open operating system for the Rigol DHO800/DHO900: its own Linux kerne
 
 ![OOS on a DHO924S](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/pane-spectrum.png)
 
-> **Experimental.** OOS has only run on one DHO924S. Read the [disclaimer](https://github.com/deckerjulian/oos#disclaimer) before you install it. Measurements are not calibrated to any standard.
+> **Experimental.** OOS has run on a DHO924S and, by user reports, on DHO804s. Read the [disclaimer](https://github.com/deckerjulian/oos#disclaimer) before you install it. Measurements are not calibrated to any standard.
 
 ## Guides
 
 - [[Installation]]: put OOS on a second SD card
-- [[First Steps]]: first start, the screen, Auto, windows and full screen, the keyboard
+- [[First Steps]]: first start, the screen, Auto, windows and full screen, text size, the keyboard, date and time
 - [[Measurements and Analysers]]: measurements, panes, spectrum, eye
 - [[Generator]]: the built-in generator of S models
 - [[Logic Analyser]]: the PLA2216 probe

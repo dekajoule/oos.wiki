@@ -10,6 +10,9 @@ Your scope can always be recovered as long as you have the image from the [[Inst
 | A new build misbehaves | **System > Roll back update** |
 | Analyser view will not go away | The three dots at the top right, then Exit |
 | Rigol logo stays on every start, or a black screen | See [If something goes wrong](https://github.com/deckerjulian/oos#if-something-goes-wrong) |
+| Ethernet at 10 Mbit/s after a cold start, 100 after replugging | From 0.1.6 OOS negotiates again by itself; else replug. Please report it with `/tmp/oos-ui.log` |
+| Files dated 2013 | The scope has no clock battery: **System > Date and time** (from 0.1.6) |
+| The web remote makes the scope's screen slow | Fixed in 0.1.6 |
 | Nothing helps | Write your card image to the second card again |
 
 A start with an overclock that does not finish sets the setting aside by itself.

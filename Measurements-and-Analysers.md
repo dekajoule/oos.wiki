@@ -2,7 +2,7 @@
 
 ## Measurements
 
-A default set-up shows six measurements in the strip. The **Measure** menu adds others and turns on statistics.
+A default set-up shows six measurements in the strip. The **Measure** menu adds others and turns on statistics. In **Measure > Add item** a tap adds a measurement, and from 0.1.6 a second tap removes it again.
 
 **Labels on trace** in the Measure menu draws what each measurement means, with level lines and arrows:
 
@@ -24,7 +24,9 @@ A default set-up shows six measurements in the strip. The **Measure** menu adds 
 
 ![Trend pane](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/pane-trend.png)
 
-**Events:** the packets of the decoder.
+**Events:** what the decoders found, with time and decoder. From 0.1.6 the DCC decoder lists one command per row ("Loco 5  Fwd 50/128", "Turnout 3  Left").
+
+**Bus view** (from 0.1.6): a protocol's own picture of what it decoded. The DCC decoder for model railways shows the layout it controls, collected over the records until **Clear**: locomotives with direction, speed and functions, turnouts, signals, and the track status, green while the track is live and red after an emergency stop. On a track, measure the two rails with two probes as a pair (**Decode > B line (A-B)**) with a threshold of 0 V.
 
 ## Analysers
 
