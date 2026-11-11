@@ -24,7 +24,7 @@ You need a FAT32 USB stick with at least 200 MiB free.
 
 OOS starts once: the power-on after it starts stock again. To stay on OOS, set **System > Boot mode** to **Persist**.
 
-This ran on a DHO924S whose stock system is a modified one; an unmodified stock system has not run it yet. Up to 0.1.5 the install takes only the DHO924S. **From 0.1.6** it goes ahead by itself on the models whose hardware OOS has run on: DHO804, DHO814, DHO824 (a DHO804 runs OOS) and DHO914S, DHO924S. On any other model, and on a DHO804 with 0.1.5, it stops, writes nothing, and `oos-install.log` says so: put an empty file `oos-any-model.txt` next to the `.GEL` file to go on anyway. A kernel that hangs before the first script would need the card taken out: read [docs/install-usb.md](https://github.com/deckerjulian/oos/blob/main/docs/install-usb.md) first.
+This ran on a DHO924S whose stock system is a modified one; an unmodified stock system has not run it yet. The install goes ahead by itself on the models whose hardware OOS has run on: DHO804, DHO814, DHO824 (a DHO804 runs OOS) and DHO914S, DHO924S (from 0.1.6; up to 0.1.5 only the DHO924S). On any other model it stops, writes nothing, and `oos-install.log` says so: put an empty file `oos-any-model.txt` next to the `.GEL` file to go on anyway. A kernel that hangs before the first script would need the card taken out: read [docs/install-usb.md](https://github.com/deckerjulian/oos/blob/main/docs/install-usb.md) first.
 
 ## On a second card
 
@@ -48,12 +48,12 @@ This ran on a DHO924S whose stock system is a modified one; an unmodified stock 
    ```
 
    On Linux, give the card's size in bytes instead of `diskM` (`lsblk -bdno SIZE /dev/sdX`) and write with `dd`.
-3. **Get the image.** Either download `oos-0.1.5.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself: [[Building]], on macOS or Linux, also on an x86-64 PC.
+3. **Get the image.** Either download `oos-0.1.6.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself: [[Building]], on macOS or Linux, also on an x86-64 PC.
 4. **Install OOS on the second card.** Do the dry run first, it only prints the plan:
 
    ```sh
    diskutil unmountDisk /dev/diskM
-   sudo python3 boot/card-install.py install /dev/rdiskM --image oos-0.1.5.img --fallback-stock
+   sudo python3 boot/card-install.py install /dev/rdiskM --image oos-0.1.6.img --fallback-stock
    ```
 
    If the plan looks right, add `--execute`. The tool refuses cards without the stock layout.
