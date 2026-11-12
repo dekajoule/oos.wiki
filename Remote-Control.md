@@ -17,9 +17,11 @@ Open `http://<scope>:8080/`. Click on the picture to touch the screen, drag to s
 
 **From 0.1.6** the web remote, SCPI and VXI-11 no longer slow the scope down: on a DHO924S its screen stays at 30 frames a second with two browsers open (0.1.5: 16 with one), and the browser gets about 13 new pictures a second over Ethernet instead of 4 to 5. A script that keeps an SCPI connection open costs no frames either.
 
+**From 0.1.7** **System > Network > Remote services** switches the web remote, SCPI, VXI-11 and telnet on or off, each on its own. **From 0.1.8** the live picture can be a JPEG made by the scope's video encoder (the button JPEG next to PNG): about 75 KB a picture against 115 KB, at a third of the processor time.
+
 ## Ethernet
 
-The scope takes an address by DHCP, else 192.168.177.64. **System > Network** shows the speed of the link. From 0.1.6, a link that comes up at 10 Mbit/s gets one more negotiation by itself (**10 Mbit retry**, on by default). If your scope still ends at 10 Mbit/s after a cold start, please report it with `/tmp/oos-ui.log`.
+The scope takes an address by DHCP. Without a DHCP answer it takes a link-local address, 169.254.x.y (from 0.1.9; before, 192.168.177.64), and without a cable none at all. **System > Network** shows the speed of the link. From 0.1.6, a link that comes up at 10 Mbit/s gets one more negotiation by itself (**10 Mbit retry**, on by default). If your scope still ends at 10 Mbit/s after a cold start, please report it with `/tmp/oos-ui.log`.
 
 ## WLAN
 
@@ -27,4 +29,4 @@ Put an RTL8188EU stick into the front USB port, then **System > Network > Find W
 
 ## SCPI
 
-The commands are listed in [ui/src/scpi.rs](https://github.com/deckerjulian/oos/blob/main/ui/src/scpi.rs).
+The commands are listed in [ui/src/scpi.rs](https://github.com/deckerjulian/oos/blob/main/ui/src/scpi.rs). From 0.1.9 also the counter: `:COUNter:ENABle|SOURce|MODE|NDIGits`, `:COUNter:CURRent?`, `:COUNter:TOTalize:CLEar`.

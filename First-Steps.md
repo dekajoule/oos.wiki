@@ -4,7 +4,7 @@
 
 You see the Rigol logo from the stock loader, then the OOS start-up screen with a checklist, then the scope. Each failed step is named on the screen. The version and the build stand at the bottom of the start-up screen. A start takes about 8 seconds.
 
-The IP address comes from DHCP and is shown at the top right. Without DHCP the scope uses `192.168.177.64/24`.
+The IP address comes from DHCP and is shown at the top right. Without DHCP the scope takes a link-local address, 169.254.x.y, as computers do (from 0.1.9; before, `192.168.177.64/24`): a computer connected straight to the scope reaches it without any set-up.
 
 **OOS starts in one-shot mode:** the next power-on starts the stock system. When OOS works for you, set **System > Boot mode** to **Persist**. Switch the scope off at the mains and wait 30 seconds between two starts of OOS.
 
@@ -17,7 +17,7 @@ The IP address comes from DHCP and is shown at the top right. Without DHCP the s
 - **Strip:** the measurements.
 - **Cards:** Menu, channels, logic analyser, generator, time base and trigger. Tap a card for its settings.
 
-Front-panel keys and knobs work as labelled. The Menu button reaches every function.
+Front-panel keys and knobs work as labelled. The Menu button reaches every function. **From 0.1.9** a channel key held for more than half a second, or a finger held on a channel's card, switches that channel between AC and DC coupling; channel keys act when they are let go.
 
 ## Sample rate
 
@@ -64,6 +64,15 @@ A channel's bandwidth is **Auto** unless you choose another: the limit follows t
 ## Text size
 
 **From 0.1.6.** **Display > Text size**: Normal, Large or Larger. Large and Larger make the text of the bars, cards, measurement rows, menus and dialogs 2 or 4 pixels bigger; the plot gets a little shorter. Kept across restarts.
+
+## Display settings
+
+- **Display > Backlight** (from 0.1.9): the panel's brightness, 10 to 100 %, in steps that look even.
+- **Display > Graphics** (from 0.1.7): GPU (the default) or CPU. With GPU the scope's graphics chip draws the picture,
+  which takes about a third of the load off the processor; from 0.1.8 on the chip is switched on. Where it does not
+  start, the CPU draws.
+- **Display > HDMI** (from 0.1.7): Mirror, Waveform, or Layout, which lays the whole screen out again at the monitor's
+  size.
 
 ## The keyboard
 

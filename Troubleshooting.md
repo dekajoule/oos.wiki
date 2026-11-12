@@ -13,6 +13,7 @@ Your scope can always be recovered as long as you have the image from the [[Inst
 | Ethernet at 10 Mbit/s after a cold start, 100 after replugging | From 0.1.6 OOS negotiates again by itself; else replug. Please report it with `/tmp/oos-ui.log` |
 | Files dated 2013 | The scope has no clock battery: **System > Date and time** (from 0.1.6) |
 | The web remote makes the scope's screen slow | Fixed in 0.1.6 |
+| An update from 0.1.6 says the image brings another device tree | Install 0.1.7 first, then the latest ([[Updates and Going Back]]) |
 | Nothing helps | Write your card image to the second card again |
 
 A start with an overclock that does not finish sets the setting aside by itself.

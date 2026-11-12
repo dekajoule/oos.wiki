@@ -8,6 +8,10 @@ A default set-up shows six measurements in the strip. The **Measure** menu adds 
 
 ![Labels](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/labels.png)
 
+## Frequency counter
+
+**Measure > DVM / counter** (also Menu > Instruments): **Counter** on, **Count source** a channel that is on, **Count mode** Frequency, Period or Totalize, **Digits** 3 to 6. From 0.1.9 the scope counts in hardware: a reciprocal counter in the FPGA, so 6 digits hold at any frequency, from below 1 Hz to tens of MHz. More digits take longer: 0.25 s for 3, 0.5 s for 4, 1 s for 5 and 6. Over SCPI: `:COUNter:CURRent?`.
+
 ## Panes
 
 **Display > Pane** puts a second view under the waveform. The x closes it.
@@ -33,6 +37,10 @@ A default set-up shows six measurements in the strip. The **Measure** menu adds 
 **Menu > Analysers** holds Spectrum, Eye / jitter, Power analysis, Bode and the bandwidth test. They replace the waveform. The three dots at the top right lead to **Exit**, **Settings** and what fits the view, for example **Clear eye**.
 
 If the source of an analyser is switched off, choose another one in its Settings. From 0.1.1 on it takes the first channel that is on by itself.
+
+### Bode with a free-running generator
+
+**Experimental, from 0.1.9, please test and report.** For a generator that sweeps on its own and marks the start of each sweep on a sync output (for example a UTG932). Wire the generator to the device under test and to CH1, the device's output to CH2, the sync output to CH4. **Analysers > Bode**, Generator = **Free-running sweep**; set the same start and stop frequency, sweep time and Lin/Log as on the generator, and the sync channel's edge and level. Start the Bode, then the sweep on the generator. The plot shows the gain over frequency, and the phase where an input channel is set. Sweeps longer than about 0.9 s run in scan mode, gain only. It has only been tested with simulated sweeps so far: results from a real generator are very welcome in the [forum thread](https://www.eevblog.com/forum/testgear/oos-an-open-operating-system-for-the-rigol-scopes/) or as a GitHub issue.
 
 ### Spectrum
 
