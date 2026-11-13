@@ -61,6 +61,8 @@ On the same page each channel, each math channel that is on and the logic analys
 
 A channel's bandwidth is **Auto** unless you choose another: the limit follows the sample rate, as on the stock system, so a slow time base shows less noise. With **Full**, a signal well above that limit keeps its size, but the noise of a slow signal can be larger than the trigger's hysteresis, and the hardware then triggers on the other edge too. The screen still shows the edge you set. **Trigger > Noise reject** widens the hysteresis from 0.3 to 0.7 divisions.
 
+**Trigger > Coupling** (edge trigger, from 0.1.11): DC, AC, LF reject or HF reject, a filter in the trigger path only; the trace is not filtered. With AC and LF reject the DC is taken out, so a level of 0 V is the zero crossing of the signal whatever its offset. LF reject also weakens slow signals (a 10 kHz sine is already small), HF reject keeps the DC and suppresses fast signals (1 MHz no longer triggers). SCPI: `:TRIGger:COUPling DC|AC|LFR|HFR`.
+
 ## Text size
 
 **From 0.1.6.** **Display > Text size**: Normal, Large or Larger. Large and Larger make the text of the bars, cards, measurement rows, menus and dialogs 2 or 4 pixels bigger; the plot gets a little shorter. Kept across restarts.

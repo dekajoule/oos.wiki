@@ -38,6 +38,10 @@ A default set-up shows six measurements in the strip. The **Measure** menu adds 
 
 If the source of an analyser is switched off, choose another one in its Settings. From 0.1.1 on it takes the first channel that is on by itself.
 
+### Bode with a generator on the USB port
+
+**From 0.1.11, please test and report.** A generator the scope controls can also be on the scope's USB-A port instead of the network: **Analysers > Bode**, Generator = **Rigol DG**, **Siglent SDG**, **SCPI** or **UNI-T UTG900** (UTG932, UTG962), then **Connection = USB**. OOS talks to the first USBTMC instrument on the port, without a PC, and shows its `*IDN?` answer, or why there is none (no device, a device that is not USBTMC). The UNI-T commands come from UNI-T's programming manual. So far this is tested with a simulated device only. SCPI: `:BODE:GENerator "usb"`.
+
 ### Bode with a free-running generator
 
 **Experimental, from 0.1.9, please test and report.** For a generator that sweeps on its own and marks the start of each sweep on a sync output (for example a UTG932). Wire the generator to the device under test and to CH1, the device's output to CH2, the sync output to CH4. **Analysers > Bode**, Generator = **Free-running sweep**; set the same start and stop frequency, sweep time and Lin/Log as on the generator, and the sync channel's edge and level. Start the Bode, then the sweep on the generator. The plot shows the gain over frequency, and the phase where an input channel is set. Sweeps longer than about 0.9 s run in scan mode, gain only. It has only been tested with simulated sweeps so far: results from a real generator are very welcome in the [forum thread](https://www.eevblog.com/forum/testgear/oos-an-open-operating-system-for-the-rigol-scopes/) or as a GitHub issue.

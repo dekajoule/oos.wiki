@@ -48,12 +48,12 @@ This ran on a DHO924S whose stock system is a modified one; an unmodified stock 
    ```
 
    On Linux, give the card's size in bytes instead of `diskM` (`lsblk -bdno SIZE /dev/sdX`) and write with `dd`.
-3. **Get the image.** Either download `oos-0.1.9.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself: [[Building]], on macOS or Linux, also on an x86-64 PC.
+3. **Get the image.** Either download `oos-0.1.11.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself: [[Building]], on macOS or Linux, also on an x86-64 PC.
 4. **Install OOS on the second card.** Do the dry run first, it only prints the plan:
 
    ```sh
    diskutil unmountDisk /dev/diskM
-   sudo python3 boot/card-install.py install /dev/rdiskM --image oos-0.1.9.img --fallback-stock
+   sudo python3 boot/card-install.py install /dev/rdiskM --image oos-0.1.11.img --fallback-stock
    ```
 
    If the plan looks right, add `--execute`. The tool refuses cards without the stock layout.

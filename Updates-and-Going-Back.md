@@ -5,7 +5,7 @@
 Open `http://<scope>:8080/update` and choose a `.oosupd` file from the [releases](https://github.com/deckerjulian/oos/releases), or:
 
 ```sh
-curl --data-binary @oos-0.1.9.oosupd http://<scope>:8080/update
+curl --data-binary @oos-0.1.11.oosupd http://<scope>:8080/update
 ```
 
 From 0.1.1 on, the scope first restarts into the new build by itself (kexec), and the new build installs itself from there; nothing is written before that. Then switch off at the mains, wait 30 seconds and switch on: that start is the trial. If the screen stays dark after the restart, do the same: the previous OOS build starts (stock in one-shot mode). Coming from 0.1.0, which installs directly: switch off at the mains, wait 30 seconds and switch on after the install.
