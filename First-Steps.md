@@ -57,6 +57,12 @@ On the same page each channel, each math channel that is on and the logic analys
 
 **Full screen:** the button with four corners at the top right of the plot hides the top bar and the cards. The same button, now with the corners pointing inwards, brings them back. Also on Display > Windows > Full screen. While the touch lock is on there is no full screen, because the Menu button is the way out of the lock.
 
+## Views
+
+**From 0.1.12.** Instead of one screen with everything on it, **Display > Views** (2, 3 or 4) gives screens to switch between. Each view keeps what is shown and where: the windows, the second pane, the measurements and their bar, DVM and counter, the cursors, the zoom, the histogram, the analyser page, XY and full screen. The channels, the time base, the trigger and the acquisition are the same in all of them. What you change while a view is shown stays with it; a view not used yet starts with the plot alone.
+
+To switch: the numbers left of the top bar's buttons, a swipe from the left or right edge of the plot inwards (a vertical drag there still moves a channel or the trigger level), the Quick key set to **Next view** (System > Quick key), or SCPI `:DISPlay:VIEW <n>`. The views are saved with a setup.
+
 ## Bandwidth and noisy signals
 
 A channel's bandwidth is **Auto** unless you choose another: the limit follows the sample rate, as on the stock system, so a slow time base shows less noise. With **Full**, a signal well above that limit keeps its size, but the noise of a slow signal can be larger than the trigger's hysteresis, and the hardware then triggers on the other edge too. The screen still shows the edge you set. **Trigger > Noise reject** widens the hysteresis from 0.3 to 0.7 divisions.
@@ -70,9 +76,10 @@ A channel's bandwidth is **Auto** unless you choose another: the limit follows t
 ## Display settings
 
 - **Display > Backlight** (from 0.1.9): the panel's brightness, 10 to 100 %, in steps that look even.
-- **Display > Graphics** (from 0.1.7): GPU (the default) or CPU. With GPU the scope's graphics chip draws the picture,
-  which takes about a third of the load off the processor; from 0.1.8 on the chip is switched on. Where it does not
-  start, the CPU draws.
+- **System > Graphics** (from 0.1.7; under Display until 0.1.11): GPU (the default) or CPU. With GPU the scope's
+  graphics chip draws the picture, which takes about half the load off the processor; from 0.1.8 on the chip is
+  switched on. Where it does not start, the CPU draws. From 0.1.12 the GPU keeps 30 frames a second with a monitor in
+  every HDMI mode (0.1.11: down to 16 to 25 with four channels).
 - **Display > HDMI** (from 0.1.7): Mirror, Waveform, or Layout, which lays the whole screen out again at the monitor's
   size.
 
@@ -88,7 +95,7 @@ Setups stay on the scope. Screenshots and CSV files go to a USB stick in the fro
 
 **From 0.1.6.** The scope has no clock battery and starts in 2013. **System > Date and time**:
 
-- **Time from NTP** (off by default; then OOS sends nothing to the outside): the clock from `pool.ntp.org` or another server, a few seconds after a network link comes up and then every hour.
+- **Time from NTP** (off by default; then OOS sends nothing to the outside): the clock from an NTP server, a few seconds after a network link comes up and then every hour. **NTP server = DHCP** (from 0.1.12, the default) takes the server your DHCP lease names (option 42), else `pool.ntp.org`; the state line says which one was asked. Or pick a server, or type one with Other.
 - **Time zone**: common zones with their daylight saving time, or any POSIX `TZ` string.
 - **Set the clock**: date and time by hand, for a scope without a network.
 
