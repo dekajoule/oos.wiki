@@ -14,6 +14,7 @@ OOS is an open operating system for the Rigol DHO800/DHO900: its own Linux kerne
 - [[Generator]]: the built-in generator of S models
 - [[Logic Analyser]]: the PLA2216 probe
 - [[Remote Control]]: web remote, SCPI, WLAN
+- [[SCPI and VXI-11]]: control the scope from a computer: VISA, Python, every command family, waveform transfer
 - [[Updates and Going Back]]: new versions, returning to stock
 - [[Troubleshooting]]: what to do when something goes wrong
 - [[Contributing]]: test reports, bugs, code

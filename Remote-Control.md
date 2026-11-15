@@ -31,4 +31,4 @@ Put an RTL8188EU stick into the front USB port, then **System > Network > Find W
 
 ## SCPI
 
-The commands are listed in [ui/src/scpi.rs](https://github.com/deckerjulian/oos/blob/main/ui/src/scpi.rs). From 0.1.9 also the counter: `:COUNter:ENABle|SOURce|MODE|NDIGits`, `:COUNter:CURRent?`, `:COUNter:TOTalize:CLEar`.
+[[SCPI and VXI-11]] describes the ways in, the syntax and every command family, with Python examples. From 0.1.9 also the counter: `:COUNter:ENABle|SOURce|MODE|NDIGits`, `:COUNter:CURRent?`, `:COUNter:TOTalize:CLEar`.
