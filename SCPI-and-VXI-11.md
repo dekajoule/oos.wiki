@@ -4,7 +4,7 @@ How to control OOS from a computer: the ways in (raw socket, VXI-11/VISA, MCP), 
 
 > **No authentication.** Anyone who can reach the scope can control it. Keep it on a trusted bench network, never on the internet. `net.allow` (below) limits who may connect.
 
-The complete reference with every detail is [docs/scpi.md](https://github.com/deckerjulian/oos/blob/main/docs/scpi.md); the code is [ui/src/scpi.rs](https://github.com/deckerjulian/oos/blob/main/ui/src/scpi.rs). This page is the guide; where they differ, the code holds.
+The complete reference with every detail is [docs/scpi.md](https://github.com/dekajoule/oos/blob/main/docs/scpi.md); the code is [ui/src/scpi.rs](https://github.com/dekajoule/oos/blob/main/ui/src/scpi.rs). This page is the guide; where they differ, the code holds.
 
 ## Contents
 
@@ -43,7 +43,7 @@ All of them end in the same SCPI interpreter, so a command behaves the same whic
 
 **Switching them off:** System > Network > Remote services has a switch for SCPI and one for VXI-11 (and for the web remote, which carries MCP). A switched-off service closes its port at once.
 
-**Who may connect:** the key `net.allow` in `/oos/system.conf` (address prefixes such as `192.168.1.0/24`) lets SCPI and VXI-11 accept only those computers; others are disconnected. Loopback always works. Details: [docs/network.md, section 6](https://github.com/deckerjulian/oos/blob/main/docs/network.md#6-firewall-remote-access-and-the-mac-address).
+**Who may connect:** the key `net.allow` in `/oos/system.conf` (address prefixes such as `192.168.1.0/24`) lets SCPI and VXI-11 accept only those computers; others are disconnected. Loopback always works. Details: [docs/network.md, section 6](https://github.com/dekajoule/oos/blob/main/docs/network.md#6-firewall-remote-access-and-the-mac-address).
 
 **Limits:** 8 raw-socket clients and 8 VXI-11 connections (16 links) at once; a line can be up to 4 MiB.
 
@@ -316,7 +316,7 @@ Values are in base units, phase in degrees, duty and overshoot in percent. `*OPC
 | Command | What it does |
 |---|---|
 | `:VIEW[?]` | the page: `SCOPE\|SPECTRUM\|EYE\|POWER\|BODE\|MAGNETIC\|INVERTER\|DPT` |
-| `:EYE:ITEM? <figure>` | eye figures: `ONE`, `ZERO`, `AMPLITUDE`, `CROSSING`, `RISE`, `FALL`, `HEIGHT`, `WIDTH`, `Q`, `HBER`, `UI`, `TJ`, `RJ`, `DJ`, `DCD`, `DDJ`, `TPP`, `TRMS`, `J2`, `J9`, `OPENING`, ... (all in [docs/scpi.md](https://github.com/deckerjulian/oos/blob/main/docs/scpi.md#eye-figures)) |
+| `:EYE:ITEM? <figure>` | eye figures: `ONE`, `ZERO`, `AMPLITUDE`, `CROSSING`, `RISE`, `FALL`, `HEIGHT`, `WIDTH`, `Q`, `HBER`, `UI`, `TJ`, `RJ`, `DJ`, `DCD`, `DDJ`, `TPP`, `TRMS`, `J2`, `J9`, `OPENING`, ... (all in [docs/scpi.md](https://github.com/dekajoule/oos/blob/main/docs/scpi.md#eye-figures)) |
 | `:SPECtrum:ITEM? <item>[,src]` | `F1`, `THD`, `THDPCT`, `THDN`, `SNR`, `SINAD`, `SFDR`, `ENOB`, `ACPR`, `ACPRLO`, `ACPRHI`, `FLOOR` |
 | `:POWer:ITEM? <item>[,V,I]` | `VRMS`, `IRMS`, `REAL`, `APP`, `REAC`, `PF`, `PHAS`, `FREQ`, `EON`, `EOFF`, `ECOND`, `RDSON`, ripple items |
 | `:POWer:HARMonics? [src]` | harmonic number and amplitude pairs, `;`-separated |
@@ -327,7 +327,7 @@ Values are in base units, phase in degrees, duty and overshoot in percent. `*OPC
 | `:BODE:MODE[?] LOOP\|PSRR\|IMPedance`, `:BODE:RUN ON\|OFF`, `:BODE:DATA?`, `:BODE:GENerator[?] "ip:port"` | Bode plot; RUN drives the generator |
 | `:IDENtify?` | what Identify recognises in the signal |
 
-These are OOS functions, not stock Rigol commands. Their limits are in [reference analysis](https://github.com/deckerjulian/oos/blob/main/docs/reference-analysis.md).
+These are OOS functions, not stock Rigol commands. Their limits are in [reference analysis](https://github.com/dekajoule/oos/blob/main/docs/reference-analysis.md).
 
 ## Cursors, DVM and counter
 
@@ -417,7 +417,7 @@ A reference can be a trigger, measurement, cursor, Math or decoder source like a
 |---|---|
 | `:SYSTem:ERRor?` | the next error, see [Errors](#errors) |
 | `:SYSTem:STATe?` | diagnostic state of the application (also whether the GPU draws) |
-| `:SYSTem:GET? <key>`, `:SYSTem:SET <key> = <value>` | any setting by its setup key, also those without a command of their own (keys in [store.rs](https://github.com/deckerjulian/oos/blob/main/ui/src/store.rs)) |
+| `:SYSTem:GET? <key>`, `:SYSTem:SET <key> = <value>` | any setting by its setup key, also those without a command of their own (keys in [store.rs](https://github.com/dekajoule/oos/blob/main/ui/src/store.rs)) |
 | `:SYSTem:GRAPhics[?] CPU\|GPU` | System > Graphics |
 | `:SYSTem:AOUTput[?] TOUT\|PFAil\|OFF` | the rear AUX OUT: trigger out, pass/fail (where the mask or zone unit is there), or low |
 | `:SYSTem:LOG ON\|OFF` | measurement logger |
@@ -484,4 +484,4 @@ After configuring, read back the settings and check `:SYST:ERR?`: an OOS value c
 | value `9.9E37` | not available yet or not measurable: wait and ask again, check source and gating |
 | `*OPC?` never answers | a `:SINGle` without a trigger: `:TFORce`, or a timeout |
 
-Logs: `/tmp/oos-ui.log` on the scope (telnet or SSH). Report problems with the command, the answer and `:SYST:ERR?` in an [issue](https://github.com/deckerjulian/oos/issues).
+Logs: `/tmp/oos-ui.log` on the scope (telnet or SSH). Report problems with the command, the answer and `:SYST:ERR?` in an [issue](https://github.com/dekajoule/oos/issues).

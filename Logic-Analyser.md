@@ -2,7 +2,7 @@
 
 Models with an LA port work with the PLA2216 probe: lines D0 to D15, hardware trigger on the lines, decoders, roll and scan.
 
-![Logic analyser](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/logic-analyser.png)
+![Logic analyser](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/logic-analyser.png)
 
 Tap the **LA** card to switch it on and to choose the lines. Trigger and decoders can use the lines as a source: edge, pulse, pattern, duration and protocol trigger.
 

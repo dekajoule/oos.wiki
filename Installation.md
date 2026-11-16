@@ -1,8 +1,8 @@
 # Installation
 
-This guide is the short way through. The exact commands and every option are in the [README](https://github.com/deckerjulian/oos#installation).
+This guide is the short way through. The exact commands and every option are in the [README](https://github.com/dekajoule/oos#installation).
 
-There are two ways, both with the files of the [latest release](https://github.com/deckerjulian/oos/releases/latest), so you do not have to build anything:
+There are two ways, both with the files of the [latest release](https://github.com/dekajoule/oos/releases/latest), so you do not have to build anything:
 
 - **[From a USB stick](#from-a-usb-stick)**, with `DHO800_DHO900_OOS_Install.GEL`: the scope stays closed, OOS goes on the card that is inside, beside stock.
 - **[On a second card](#on-a-second-card)**, with `oos-<version>.img`: you open the scope, your original card stays untouched in a drawer.
@@ -13,7 +13,7 @@ A scope that already runs OOS is updated with `oos-<version>.oosupd`: see [[Upda
 
 You need a FAT32 USB stick with at least 200 MiB free.
 
-1. Download `DHO800_DHO900_OOS_Install.GEL` and `SHA256SUMS` from the [latest release](https://github.com/deckerjulian/oos/releases/latest). Compare the checksum: `shasum -a 256 DHO800_DHO900_OOS_Install.GEL` on macOS, `sha256sum` on Linux, `certutil -hashfile DHO800_DHO900_OOS_Install.GEL SHA256` on Windows. It has to match the file's line in `SHA256SUMS`.
+1. Download `DHO800_DHO900_OOS_Install.GEL` and `SHA256SUMS` from the [latest release](https://github.com/dekajoule/oos/releases/latest). Compare the checksum: `shasum -a 256 DHO800_DHO900_OOS_Install.GEL` on macOS, `sha256sum` on Linux, `certutil -hashfile DHO800_DHO900_OOS_Install.GEL SHA256` on Windows. It has to match the file's line in `SHA256SUMS`.
 2. Copy the file to the top folder of the stick and keep its name, the scope looks for it. Next to it, create an empty file `oos-dry-run.txt`: the first run then only checks and saves a rescue set.
 3. Start the stock system and put the stick into the front port. If **Storage** does not show the stick, switch off and on and look again.
 4. **Storage > Upgrade**, choose the file (about 16 MB; a small file starting with `._` comes from macOS, leave it) and start. It takes about a minute, and the screen says at the end whether it worked.
@@ -24,7 +24,7 @@ You need a FAT32 USB stick with at least 200 MiB free.
 
 OOS starts once: the power-on after it starts stock again. To stay on OOS, set **System > Boot mode** to **Persist**.
 
-This ran on a DHO924S whose stock system is a modified one; an unmodified stock system has not run it yet. The install goes ahead by itself on the models whose hardware OOS has run on: DHO804, DHO814, DHO824 (a DHO804 runs OOS) and DHO914S, DHO924S (from 0.1.6; up to 0.1.5 only the DHO924S). On any other model it stops, writes nothing, and `oos-install.log` says so: put an empty file `oos-any-model.txt` next to the `.GEL` file to go on anyway. A kernel that hangs before the first script would need the card taken out: read [docs/install-usb.md](https://github.com/deckerjulian/oos/blob/main/docs/install-usb.md) first.
+This ran on a DHO924S whose stock system is a modified one; an unmodified stock system has not run it yet. The install goes ahead by itself on the models whose hardware OOS has run on: DHO804, DHO814, DHO824 (a DHO804 runs OOS) and DHO914S, DHO924S (from 0.1.6; up to 0.1.5 only the DHO924S). On any other model it stops, writes nothing, and `oos-install.log` says so: put an empty file `oos-any-model.txt` next to the `.GEL` file to go on anyway. A kernel that hangs before the first script would need the card taken out: read [docs/install-usb.md](https://github.com/dekajoule/oos/blob/main/docs/install-usb.md) first.
 
 ## On a second card
 
@@ -35,7 +35,7 @@ This ran on a DHO924S whose stock system is a modified one; an unmodified stock 
 - A DHO800/DHO900. OOS has run on a DHO924S and on DHO804s (user reports).
 - A second SD card, best of the same size or larger, and a card reader. A smaller card works too, see step 2.
 - A computer: macOS with `tools/sdcard-clone.sh`, or Windows or Linux with the tools [below](#backing-up-and-cloning-the-card).
-- This repository: `git clone https://github.com/deckerjulian/oos.git`
+- This repository: `git clone https://github.com/dekajoule/oos.git`
 
 ### Steps
 
@@ -48,7 +48,7 @@ This ran on a DHO924S whose stock system is a modified one; an unmodified stock 
    ```
 
    On Linux, give the card's size in bytes instead of `diskM` (`lsblk -bdno SIZE /dev/sdX`) and write with `dd`.
-3. **Get the image.** Either download `oos-0.1.12.img` from the [release](https://github.com/deckerjulian/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself: [[Building]], on macOS or Linux, also on an x86-64 PC.
+3. **Get the image.** Either download `oos-0.1.12.img` from the [release](https://github.com/dekajoule/oos/releases/latest) and check it against `SHA256SUMS`, or build it yourself: [[Building]], on macOS or Linux, also on an x86-64 PC.
 4. **Install OOS on the second card.** Do the dry run first, it only prints the plan:
 
    ```sh
@@ -107,7 +107,7 @@ sudo dd if=sd-original.img of=/dev/sdY bs=4M status=progress conv=fsync      # t
 sudo cmp -n "$(stat -c %s sd-original.img)" sd-original.img /dev/sdY && echo same
 ```
 
-`tools/sdcard-clone.sh` needs macOS, except `fit` (a copy of the image for a smaller card), which takes the card's size in bytes on Linux. More detail: [docs/sdcard-backup.md](https://github.com/deckerjulian/oos/blob/main/docs/sdcard-backup.md).
+`tools/sdcard-clone.sh` needs macOS, except `fit` (a copy of the image for a smaller card), which takes the card's size in bytes on Linux. More detail: [docs/sdcard-backup.md](https://github.com/dekajoule/oos/blob/main/docs/sdcard-backup.md).
 
 ## Over ADB
 

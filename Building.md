@@ -1,6 +1,6 @@
 # Building
 
-You only need a build of your own to change OOS or to try something that is not released yet. To install, the files of the [latest release](https://github.com/deckerjulian/oos/releases/latest) are enough: see [[Installation]].
+You only need a build of your own to change OOS or to try something that is not released yet. To install, the files of the [latest release](https://github.com/dekajoule/oos/releases/latest) are enough: see [[Installation]].
 
 A build makes three files in `boot/out/`: `oos-dev.img` for a second card, `oos-dev.oosupd`, the signed update package, and `DHO800_DHO900_OOS_Install.GEL` for the USB stick.
 
@@ -48,10 +48,10 @@ Debian or Ubuntu; other distributions need the same things. Run everything as yo
 4. **The source and the kernel archive.** The archive is too large for git; it is a file of each release, and `kernel/src/` is not in a clone:
 
    ```sh
-   git clone https://github.com/deckerjulian/oos.git && cd oos
+   git clone https://github.com/dekajoule/oos.git && cd oos
    mkdir -p kernel/src
    curl -fL -o kernel/src/linux-6.12.115-base.tar.xz \
-     https://github.com/deckerjulian/oos/releases/latest/download/linux-6.12.115-base.tar.xz
+     https://github.com/dekajoule/oos/releases/latest/download/linux-6.12.115-base.tar.xz
    ```
 
 5. **Build:**
@@ -69,7 +69,7 @@ Docker Desktop, running, and Rust from rustup with `rustup target add aarch64-un
 
 ## Signing
 
-Update packages are signed. Without a key of your own the build uses the community key of the repository, which every OOS trusts; how to make your own: [README, step 4](https://github.com/deckerjulian/oos#4-signing-key). **Only install packages from people you trust.**
+Update packages are signed. Without a key of your own the build uses the community key of the repository, which every OOS trusts; how to make your own: [README, step 4](https://github.com/dekajoule/oos#4-signing-key). **Only install packages from people you trust.**
 
 ## When it fails
 
@@ -83,8 +83,8 @@ Update packages are signed. Without a key of your own the build uses the communi
 | `missing kernel/src/linux-6.12.115-base.tar.xz` or `wrong checksum` | step 4; download it again |
 | `run kernel/build-base.sh first` | the kernel comes before the image |
 
-If a step fails, the previous image stays in `boot/out/`: check the time of the file. For anything else, [open an issue](https://github.com/deckerjulian/oos/issues) with the host, the distribution and the last lines of the output.
+If a step fails, the previous image stays in `boot/out/`: check the time of the file. For anything else, [open an issue](https://github.com/dekajoule/oos/issues) with the host, the distribution and the last lines of the output.
 
 ## On GitHub
 
-The workflow [Image](https://github.com/deckerjulian/oos/actions/workflows/image.yml) builds everything on an arm64 and on an x86-64 Linux runner for every release, and compares what the two put into the image: kernel, device tree, every file of the initramfs. The files of a run can be downloaded from its page.
+The workflow [Image](https://github.com/dekajoule/oos/actions/workflows/image.yml) builds everything on an arm64 and on an x86-64 Linux runner for every release, and compares what the two put into the image: kernel, device tree, every file of the initramfs. The files of a run can be downloaded from its page.

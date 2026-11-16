@@ -6,7 +6,7 @@ A default set-up shows six measurements in the strip. The **Measure** menu adds 
 
 **Labels on trace** in the Measure menu draws what each measurement means, with level lines and arrows:
 
-![Labels](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/labels.png)
+![Labels](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/labels.png)
 
 ## Frequency counter
 
@@ -18,15 +18,15 @@ A default set-up shows six measurements in the strip. The **Measure** menu adds 
 
 **Spectrum:** the spectrum with numbered peaks and a peak list. The span follows the signal. Tap the title for its settings, the button above the list to sort by frequency or level.
 
-![Spectrum pane](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/pane-spectrum.png)
+![Spectrum pane](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/pane-spectrum.png)
 
 **Results:** every measurement with mean, min, max, sigma and count, with cursors and peaks beside it.
 
-![Results pane](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/pane-results.png)
+![Results pane](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/pane-results.png)
 
 **Trend:** two measurements over time. Tap a chart to change its measurement.
 
-![Trend pane](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/pane-trend.png)
+![Trend pane](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/pane-trend.png)
 
 **Events:** what the decoders found, with time and decoder. From 0.1.6 the DCC decoder lists one command per row ("Loco 5  Fwd 50/128", "Turnout 3  Left").
 
@@ -48,13 +48,13 @@ If the source of an analyser is switched off, choose another one in its Settings
 
 ### Spectrum
 
-![Spectrum](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/spectrum.png)
+![Spectrum](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/spectrum.png)
 
 Harmonics in the Spectrum menu sets how far the view follows the signal, All shows the whole band. For exact amplitudes choose the Flattop window. The default Blackman window resolves more.
 
 ### Eye and jitter
 
-![Eye](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/eye.png)
+![Eye](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/eye.png)
 
 White figures are measured, amber ones come from a model. Where data is missing the page says what it needs.
 
@@ -64,4 +64,4 @@ White figures are measured, amber ones come from a model. Where data is missing 
 
 ## Overclocking
 
-**System > Overclock** sets the sample clock from the next power-on. It is an experiment: above 1.25 GHz the noise rises, 2 GHz gives wrong samples. Measured values are in [docs/models.md](https://github.com/deckerjulian/oos/blob/main/docs/models.md).
+**System > Overclock** sets the sample clock from the next power-on. It is an experiment: above 1.25 GHz the noise rises, 2 GHz gives wrong samples. Measured values are in [docs/models.md](https://github.com/dekajoule/oos/blob/main/docs/models.md).

@@ -10,7 +10,7 @@ The IP address comes from DHCP and is shown at the top right. Without DHCP the s
 
 ## The screen
 
-![Main screen](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/channels.png)
+![Main screen](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/channels.png)
 
 - **Top bar:** run state, sample rate and memory depth, the menus, network and USB.
 - **Plot:** the waveforms. Drag offset, delay and trigger level, pinch to zoom. The button with four corners at its top right gives the plot the whole screen (below).
@@ -27,7 +27,7 @@ Tap the sample rate at the top for **Acquire**. The rate itself follows the time
 
 The Auto key sets up the channels that are on: levels, time base and trigger, and it sets the memory depth back to Auto. It searches at full bandwidth and then gives each channel its own bandwidth back. With no signal it restores your set-up.
 
-![After Auto](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/auto-bar.png)
+![After Auto](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/auto-bar.png)
 
 After Auto a bar at the top of the plot offers four views of the trigger channel:
 
@@ -53,7 +53,7 @@ The x or a tap anywhere else closes the bar; otherwise it goes after 30 seconds.
 
 On the same page each channel, each math channel that is on and the logic analyser get a window. A new layout spreads the channels that are on, one per window, and you can move them afterwards. All windows share the time base. Each window has its own channel markers, volt labels and time axis. A drag in a window moves a channel of that window. The logic analyser lanes stand at the bottom of their window; with no channel in that window they fill it. Zoom, XY and the analysers use one window. The layout is saved with the setup.
 
-![Full screen](https://raw.githubusercontent.com/deckerjulian/oos/main/docs/images/full-screen.png)
+![Full screen](https://raw.githubusercontent.com/dekajoule/oos/main/docs/images/full-screen.png)
 
 **Full screen:** the button with four corners at the top right of the plot hides the top bar and the cards. The same button, now with the corners pointing inwards, brings them back. Also on Display > Windows > Full screen. While the touch lock is on there is no full screen, because the Menu button is the way out of the lock.
 
