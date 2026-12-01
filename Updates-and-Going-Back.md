@@ -86,3 +86,10 @@ A staged kexec payload above 90 MiB is refused; a whole package above it is inst
 Staged installs are host-tested only and still need unit validation.
 The transaction and interruption rules are in
 [the update reference](https://github.com/dekajoule/oos/blob/main/docs/update.md#staged-handoff).
+
+OOS remembers changed settings automatically once they have stayed unchanged for 10 seconds after startup succeeds.
+This also works when OOS starts without a startup screen. Switching off at the mains or a crash before that save
+keeps the previous startup settings. If you keep editing, the wait starts again with each change, so the unsaved
+changes can be older than ten seconds. Use the power key to save the current settings before switching off. A slow or
+stalled storage write delays that shutdown until the write finishes. You can also choose a setup slot and use
+**Storage > Save setup**. Automatic startup saving is not yet verified on hardware.
