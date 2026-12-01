@@ -73,6 +73,10 @@ not yet verified on hardware.
 
 OOS never writes the FPGA flash, `/rigol/data` or the `uboot`, `trust` and `parameter` partitions.
 
+Closing a shell log reader no longer aborts `oos-update`: it finishes the update or cleanup and retains the
+command result. Further stdout is dropped after an output failure. This is covered by host pipe tests; the
+update path still needs acceptance on a unit.
+
 Updates to a capable new image stage its signed candidate in the rollback slot before the kexec test. Recovery
 stays intact until that image starts. This replaces any older rollback image; the installed, confirmed image
 becomes rollback after the test succeeds. With a trial pending, the update carries the whole package instead.
