@@ -5,6 +5,8 @@
 If the running image lacks safe kexec teardown support, the updater writes the checked image directly and asks
 for a power-cycle after installation. Keep power connected until it reports completion.
 
+After a process memory (RSS) exit, acquisition stays stopped across restarts until an explicit RUN or Single after memory recovery. See [[Troubleshooting]].
+
 Take `oos-<version>.oosupd` from the [latest release](https://github.com/dekajoule/oos/releases/latest), or build a
 package yourself (`boot/out/oos-dev.oosupd`, [[Building]]). Open `http://<scope>:8080/update` and choose the file, or:
 
