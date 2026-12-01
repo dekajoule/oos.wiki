@@ -250,6 +250,14 @@ White figures are measured, amber ones come from a model. Where data is missing 
 rate that the record holds under two samples a bit for (one kept from a faster time base) is found again from the
 record when it came from one; a rate that was set stays, and the page asks for a faster time base.
 
+## Average
+
+**Acquire > Average** averages the records, and the measurements read that average of their samples: noise falls as
+the count grows. The memory depth is at most 1M in Average; a deeper choice shows as `10M -> 1M`, and a new depth
+starts the average over. Once the count is reached the measurements follow a change of the signal later than the
+picture: only the records the screen takes one by one feed their average, so they settle in about the count divided
+by the screen's frame rate, tens of seconds at 1024.
+
 ## High resolution
 
 **Acquire > High res** averages the samples behind each screen point. It lowers the noise only where the record holds more samples than the screen has points, so use a deeper memory.
