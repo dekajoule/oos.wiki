@@ -54,6 +54,8 @@ link-local addresses (a cable straight to a computer) and the [USB cable](#usb-c
 wherever its prefix is routed. To let in every address that can reach the scope, enter `0.0.0.0/0 ::/0`. Details:
 [docs/network.md](https://github.com/dekajoule/oos/blob/main/docs/network.md) 6.
 
+In the Allowed picker, the fill shows the saved list and the border follows focus. An empty list leaves no row filled.
+
 **From 0.1.15** the BMP picture, the screenshot of the MCP tool `screenshot` and the update page are made off the
 frame loop as well. While two large answers are being sent at once, the next one gets "busy, try again" (503); the
 page asks again by itself, a script of your own should too.
